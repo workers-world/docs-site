@@ -1,0 +1,28 @@
+---
+title: CI/CD 三条线
+description: GitHub 源码、JetBrains 编码监管、Cloudflare 产物执行——当前流水线怎么读（WW-1453 / WW-1361）。
+id: architecture.ci-cd-three-lines
+---
+
+人侧不必把三条线当成三套产品；它们是同一交付链上的不同角色。
+
+## 三条线
+
+| 线 | 职责 | 典型落点 |
+| --- | --- | --- |
+| **GitHub** | 源代码、PR、Checks、Release tag | `worker-ci` / ensure-release / `release-auto-merge`；合入 `dev_*` 前置 **dly2 → rev1** |
+| **JetBrains** | 编码期监管（Qodana 等） | 业务仓 CI 中的质量 job；不是合入 `dev_*` 的审计闸 |
+| **Cloudflare** | 产物执行、构建、通知、观测 | Workers Builds / Preview；运行期日志与 sch1 Intake |
+
+更细的合入闸见仓库内 `docs/pr-dev-gate.md`（meta 指针）与本站 pipeline / edge-gateway 章节。
+
+## deploy-tracker「API信息」
+
+Dashboard **暴露面 / API信息** 表是给人的黄页，日常人少点；Agent 与自动化应走 **API / Service Binding / ww 门户**，不要把该表当成运维主入口。
+
+**不做**：不因「人少用」删除暴露面表（治理与登记仍需要）；删表须另批。
+
+## Agent 边界
+
+- Agent **不**生产 `wrangler deploy`
+- 发版编排见 `agent-release-kit` / `release-coord`；能力仍不足以替代全部手工日常发版

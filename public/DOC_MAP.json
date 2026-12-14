@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-10-22T12:55:30.684Z",
-  "chapterCount": 44,
+  "generatedAt": "2026-12-14T10:41:36.858Z",
+  "chapterCount": 46,
   "chapters": [
     {
       "id": "0_getting-started",
@@ -341,6 +341,40 @@
       ]
     },
     {
+      "id": "architecture.ci-cd-three-lines",
+      "title": "CI/CD 三条线",
+      "path": "1_architecture/ci-cd-three-lines.mdx",
+      "sitePath": "/1_architecture/ci-cd-three-lines/",
+      "description": "GitHub 源码、JetBrains 编码监管、Cloudflare 产物执行——当前流水线怎么读（WW-1453 / WW-1361）。",
+      "covers": [],
+      "claims": []
+    },
+    {
+      "id": "architecture.dly9-ci",
+      "title": "dly9 Artifacts CI",
+      "path": "1_architecture/dly9-ci.mdx",
+      "sitePath": "/1_architecture/dly9-ci/",
+      "covers": [
+        {
+          "repo": "dly9",
+          "paths": [
+            "src/workflow/ci-pipeline.ts",
+            "src/workflow/github-mirror-workflow.ts"
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "kind": "app_code",
+          "value": "DLY9"
+        },
+        {
+          "kind": "binding",
+          "value": "ARTIFACTS"
+        }
+      ]
+    },
+    {
       "id": "architecture.edge-gateway",
       "title": "Edge Gateway 路由",
       "path": "1_architecture/edge-gateway.mdx",
@@ -542,6 +576,12 @@
       "analysis-engine-worker:wrangler.toml": [
         "architecture.analysis-engine"
       ],
+      "dly9:src/workflow/ci-pipeline.ts": [
+        "architecture.dly9-ci"
+      ],
+      "dly9:src/workflow/github-mirror-workflow.ts": [
+        "architecture.dly9-ci"
+      ],
       "edge-gateway-worker:src/index.ts": [
         "architecture.edge-gateway"
       ],
@@ -591,6 +631,9 @@
     "byRepo": {
       "analysis-engine-worker": [
         "architecture.analysis-engine"
+      ],
+      "dly9": [
+        "architecture.dly9-ci"
       ],
       "edge-gateway-worker": [
         "architecture.edge-gateway"
