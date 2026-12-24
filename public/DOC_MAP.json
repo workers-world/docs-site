@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-14T10:41:36.858Z",
-  "chapterCount": 46,
+  "generatedAt": "2026-12-24T06:09:32.829Z",
+  "chapterCount": 47,
   "chapters": [
     {
       "id": "0_getting-started",
@@ -315,6 +315,15 @@
       "path": "992_language/ts.mdx",
       "sitePath": "/992_language/ts/",
       "description": "typescript语法记录。",
+      "covers": [],
+      "claims": []
+    },
+    {
+      "id": "architecture.agent-control",
+      "title": "Agent 控制协议",
+      "path": "1_architecture/agent-control.mdx",
+      "sitePath": "/1_architecture/agent-control/",
+      "description": "Blocking + Async 双层闸映射到本仓现有控制面（WW-1806 / WW-1805）。",
       "covers": [],
       "claims": []
     },

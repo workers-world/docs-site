@@ -1,0 +1,47 @@
+---
+title: Agent 控制协议
+description: Blocking + Async 双层闸映射到本仓现有控制面（WW-1806 / WW-1805）。
+id: architecture.agent-control
+---
+
+Agent 控制拆成两层：**Blocking** 在动作前拦截，**Async** 事后人审。本仓 agent 量小，Async **全量**人审，不抽样。LLM 独审不得代替确定性 Blocking。
+
+本页只映射现有闸，不发明第二套监控。流水线角色见 [CI/CD 三条线](./ci-cd-three-lines)。
+
+## Blocking（动作前）
+
+| 闸                      | 现状                                |
+| ----------------------- | ----------------------------------- |
+| dly2 box-test           | 合入 `dev_*` 前置                   |
+| Qodana                  | 编码期监管                          |
+| CI `check` / `test`     | Worker verify 硬门禁                |
+| Quality Loop hard rules | orchestrator Hybrid Evaluator       |
+| `ENABLE_LLM_JUDGE`      | **默认关**；开启也不替代 hard rules |
+
+禁止只靠 prompt 当闸。
+
+## Async（事后人审）
+
+| 闸                | 现状                                                                                    |
+| ----------------- | --------------------------------------------------------------------------------------- |
+| sch1 Intake       | **全量**；对比抽样漏斗，本仓禁止抽样                                                    |
+| 规避信号          | kind `agent.control_evasion`：轨迹确定性扫描后即时进 Intake，**不进** sch2 digest       |
+| rev1 评论         | fail-open，不替代 Blocking                                                              |
+| 闸 A / auto-merge | 默认关；改 golden / rules / Qodana baseline 的 Release PR 跳过 auto-merge，人仍可手动合 |
+
+规避类走即时 Intake，人审，`autoCreateIssue: false`。
+
+## 本波不变量
+
+| 不变量                      | 落点                                                                                 |
+| --------------------------- | ------------------------------------------------------------------------------------ |
+| 轨迹不可被 agent 改删       | `SCH_AGENT_EVENT_T` 仅 INSERT + SELECT；Admin 只读 GET                               |
+| 客户端不能关 llm 监控       | `/v1/*` Bearer；熔断无 skip；`sanitizeAiGatewayMetadata` 丢掉 `cf.*`                 |
+| 图像失败不落 prompt         | 失败日志只记 correlation，与 chat 对齐                                               |
+| 生产 token 不进 create body | Cloud Agent create 无 env/secrets 字段；prompt 禁止 deploy / secret / remote migrate |
+
+无法程序化禁止人手把 CF token 配进 Cursor My Secrets；清单写在派工 prompt：`NODE_AUTH_TOKEN` 只读 Packages。
+
+## 明确 defer
+
+Cursor 工具硬 allowlist、子代理衰减、应急关停、E2E 红队、LLM monitor：后续波次，不在本仓 Wave 0。
