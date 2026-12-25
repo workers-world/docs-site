@@ -49,7 +49,7 @@ email-rule 判定不合格 → emitQualityIncident(dedupKey)
 | **Digest v1** | **每日日志汇总** | **Cron 08:00 上海（UTC 0 0 \* \* \*）** | **增量 capture 邮件 + zip 附件；KV `digest:log-baseline`** |
 | Phase 1 Audit | 诊断工单         | hard 簇                                 | LLM 诊断 + 工单邮件                                        |
 
-**原则**：入库为主；邮件仅 hard 簇汇总，避免几十条刷屏。
+**原则**：入库为主；邮件仅 hard 簇汇总，避免几十条刷屏。生产报错进 sch1 Intake 后，升 Issue 由 dsp1 判断层出诊断与方案，见 [sch1 Intake 判断层](../1_architecture/sch1-dispatch-judgment)。`ops.error` 入站自动建 Issue 保持关。
 
 ## 2. 契约
 

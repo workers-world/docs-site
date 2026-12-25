@@ -29,7 +29,7 @@ Agent 控制拆成两层：**Blocking** 在动作前拦截，**Async** 事后人
 | rev1 评论         | fail-open，不替代 Blocking                                                              |
 | 闸 A / auto-merge | 默认关；改 golden / rules / Qodana baseline 的 Release PR 跳过 auto-merge，人仍可手动合 |
 
-规避类走即时 Intake，人审，`autoCreateIssue: false`。
+规避类走即时 Intake，人审，`autoCreateIssue: false`。`ops.error` 同样保持入站 `autoCreateIssue: false`；升 Issue 由 dsp1 判断层出诊断与方案，Kind 可另开「判断后自动建 Issue」（默认关）。见 [sch1 Intake 判断层](./sch1-dispatch-judgment)。
 
 ## 本波不变量
 

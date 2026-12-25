@@ -1,0 +1,41 @@
+---
+title: sch1 Intake 判断层
+description: dsp1 对 NEW intake 做升 Issue 判断，并产出诊断与方案。
+id: architecture.sch1-dispatch-judgment
+covers:
+  - repo: sch1
+    paths: [src/services/intake-dispatch-judgment.ts, src/services/dispatch-internal.ts]
+  - repo: dsp1
+    paths: [src/services/diagnosis-brief.ts, src/services/dispatch-policy.ts]
+claims:
+  - kind: kind
+    value: ops.error
+---
+
+生产报错已经会经 `ops.error` / burst / tal1 进入 sch1 Intake。升 Issue 的缺口是上下文判断和可执行方案，不是再开一条发版后监视窗口。
+
+## 链路
+
+```
+ops.error / burst / tal1 → sch1 Intake NEW
+  → L0 + Clef 噪声闸（只 dismiss / keep / hold）
+  → dsp1 调度脑：Diagnosis Brief → verdict + 诊断 + 方案
+  → 默认 L1 草稿，人 promote
+  → GitHub Issue 正文写入 ### Agent 补充（GFM）
+  → coding 仍由 Issue 上的 agent-needed 进入 SchTaskWorkflow
+```
+
+`ops.error` 入站 `autoCreateIssue` 保持关。upsert 瞬间建单会绕过判断；调度脑宕机时 NEW 行不得因此自动开票。
+
+## 证据
+
+dsp1 `gather` / `read_intake` 对 `ops.error`、`quality.cluster` 附 Diagnosis Brief：summary、payload v2 index、lineage 摘要、hop、hit 次数。最近部署时间只作「是否刚发版」上下文，缺则 N/A，不阻断判断。主路径用已有证据包，不调 Observability MCP。
+
+## 两个 Kind 开关
+
+| 开关               | 作用                                                  | `ops.error` 默认 |
+| ------------------ | ----------------------------------------------------- | ---------------- |
+| 自动建 Issue       | 入站瞬间建单，绕过 dsp1                               | 关               |
+| 判断后自动建 Issue | 仅当调度脑 `verdict=issue` 且已有诊断与方案后自动批准 | 关               |
+
+打开后者也不要求全局切 L2。dismiss / hold 本波仍出草稿。Clef 继续只做廉价噪声闸。
