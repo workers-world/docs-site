@@ -5,6 +5,7 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import icon from 'astro-icon';
 import nimbus, { defineConfig as defineNimbusConfig } from '@cloudflare/nimbus-docs';
+import { relativeDocLinks } from './src/lib/relative-doc-links.mjs';
 
 /** One sidebar section per top-level content directory (Nimbus autogen). */
 async function autogenSections() {
@@ -63,6 +64,11 @@ export default defineConfig({
 		react(),
 		icon({ include: { ph: ['*'] } }),
 		nimbus(nimbusConfig, {
+			markdown: {
+				hastPlugins: [
+					relativeDocLinks({ docsRoot: new URL('./src/content/docs/', import.meta.url) }),
+				],
+			},
 			mdx: { optimize: true },
 			validateMdx: false,
 		}),
