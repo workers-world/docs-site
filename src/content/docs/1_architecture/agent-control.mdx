@@ -6,7 +6,7 @@ id: architecture.agent-control
 
 Agent 控制拆成两层：**Blocking** 在动作前拦截，**Async** 事后人审。本仓 agent 量小，Async **全量**人审，不抽样。LLM 独审不得代替确定性 Blocking。
 
-本页只映射现有闸，不发明第二套监控。流水线角色见 [CI/CD 三条线](./ci-cd-three-lines)。
+本页只映射现有闸，不发明第二套监控。流水线角色见 [CI/CD 三条线](/1_architecture/ci-cd-three-lines/)。
 
 ## Blocking（动作前）
 
@@ -29,7 +29,7 @@ Agent 控制拆成两层：**Blocking** 在动作前拦截，**Async** 事后人
 | rev1 评论         | fail-open，不替代 Blocking                                                              |
 | 闸 A / auto-merge | 默认关；改 golden / rules / Qodana baseline 的 Release PR 跳过 auto-merge，人仍可手动合 |
 
-规避类走即时 Intake，人审，默认决策结点。`ops.error` 同样保持决策结点；升 Issue 由 dsp1 判断层出诊断与方案，决策结点才可勾选判断后自动执行升 Issue / 忽略 / 合并（默认全关）。普通结点入站后直接建 Issue，与决策结点互斥。见 [sch1 Intake 判断层](./sch1-dispatch-judgment)。
+规避类走即时 Intake，人审，默认决策结点。`ops.error` 同样保持决策结点；升 Issue 由 dsp1 判断层出诊断与方案，决策结点才可勾选判断后自动执行升 Issue / 忽略 / 合并（默认全关）。普通结点入站后直接建 Issue，与决策结点互斥。见 [sch1 Intake 判断层](/1_architecture/sch1-dispatch-judgment/)。
 
 ## 本波不变量
 
