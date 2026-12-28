@@ -11,6 +11,7 @@
     "deploy:cf": "wrangler deploy",
     "preview": "astro preview",
     "check": "astro check",
+    "test": "node --test scripts/*.test.mjs",
     "sync:corpus": "node scripts/sync-doc-corpus.mjs",
     "format": "prettier --write \"src/**/*.{md,mdx,ts,tsx,mjs,astro,css,json}\" \"astro.config.mjs\"",
     "format:check": "prettier --check \"src/**/*.{md,mdx,ts,tsx,mjs,astro,css,json}\" \"astro.config.mjs\"",
