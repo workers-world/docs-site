@@ -10,7 +10,10 @@ upload_source_maps = true
 directory = "./dist"
 
 [observability]
-enabled = true
+enabled = false
+
+[observability.logs]
+enabled = false
 
 [observability.traces]
 enabled = true
